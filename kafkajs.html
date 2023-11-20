@@ -3,6 +3,7 @@
         category: "config",
         defaults: {
             name: {value: ""},
+            envprefix: {value: ""},
             servers: {value: "localhost:9094", required: true},
             authmechanism: {value: "scram-sha-512"},
             verifyservercert: {value: true},
@@ -21,6 +22,10 @@
     <div class="form-row">
         <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
         <input type="text" id="node-config-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-name"><i class="fa fa-tag"></i> Env Prefix</label>
+        <input type="text" id="node-config-input-envprefix" placeholder="Env Prefix">
     </div>
     <div class="form-row">
         <label for="node-config-input-servers"><i class="fa fa-server"></i> Servers</label>
@@ -106,5 +111,64 @@
     <code>Description</code> setting. This configuration is an array of column
     descriptions. Each column is described by a <code>width</code> and a
     <code>name</code> properties</p>
+
+</script>
+
+
+<script type="text/javascript">
+    RED.nodes.registerType("kafkajs-producer", {
+        category: "parse",
+        color: '#debd5c',
+        defaults: {
+            clientNode: {type: "kafka-client"},
+            name: {value: ""},
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "file.png",
+        label: function() {
+            return this.name || `kafka-producer`;
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="kafkajs-producer">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-clientNode"><i class="fa fa-server"></i>Connection</label>
+        <input type="text" id="node-input-clientNode">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="kafkajs-producer">
+    <p>A node for producing kafka messages.</p>
+
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload
+            <span class="property-type">object</span>
+        </dt>
+        <dd> A JavaScript object with the topic and the payload to send</dd>
+    </dl>
+
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload
+            <span class="property-type">object</span>
+        </dt>
+        <dd> A JavaScript object with the data  </dd>
+    </dl>
+
+    <h3>Details</h3>
+
+    <p><code>msg.payload</code> is used as the input data.</p>
+
+    <p>Input data is parsed using the configuration provided in the
+        <code>Description</code> setting. This configuration is an array of column
+        descriptions. Each column is described by a <code>width</code> and a
+        <code>name</code> properties</p>
 
 </script>
