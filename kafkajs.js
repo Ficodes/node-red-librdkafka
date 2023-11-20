@@ -81,7 +81,7 @@ module.exports = function(RED) {
         then(() => {
             this.client.run({
                 autoCommit: false,
-                eachMessage: async ({topic, partition, message, heartbeat, pause}) => {
+                eachMessage: async ({topic, partition, message, _heartbeat, _pause}) => {
                     message.topic = topic;
                     message.partition = partition;
                     const msg = {
@@ -113,6 +113,7 @@ module.exports = function(RED) {
         catch((e) => {
             this.initialized = false;
             this.status({fill: "red", shape: "ring", text: "disconnected"});
+            this.error(e);
         });
 
         this.on("input", async (msg, send, done) => {
@@ -120,7 +121,7 @@ module.exports = function(RED) {
                 const messages = Array.isArray(msg.payload) ? msg.payload : [msg];
                 await this.producer.send({
                     topic: msg.topic,
-                    messages,
+                    messages
                 });
             } catch (e) {
                 return done(e);
