@@ -1,5 +1,8 @@
-const { Kafka } = require('kafkajs');
+const { CompressionTypes, CompressionCodecs, Kafka } = require('kafkajs');
+const LZ4 = require('kafkajs-lz4');
 const EARLIEST_OFFSET = -2;
+
+CompressionCodecs[CompressionTypes.LZ4] = new LZ4().codec
 
 module.exports = function(RED) {
 
@@ -121,7 +124,8 @@ module.exports = function(RED) {
                 const messages = Array.isArray(msg.payload) ? msg.payload : [msg];
                 await this.producer.send({
                     topic: msg.topic,
-                    messages
+                    messages,
+                    compression: CompressionTypes.LZ4
                 });
             } catch (e) {
                 return done(e);

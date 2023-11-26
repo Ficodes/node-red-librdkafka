@@ -1,6 +1,6 @@
 {
   "name": "node-red-kafkajs",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "description": "A Node-RED node for consuming and producing kafka messages using the kafkajs library.",
   "repository": {
     "type": "git",
@@ -32,7 +32,6 @@
     "nyc": "^15.1.0"
   },
   "dependencies": {
-    "@kafkajs/zstd": "^0.1.1",
     "kafkajs": "^2.2.0",
     "kafkajs-lz4": "^2.0.0-beta.0"
   }
