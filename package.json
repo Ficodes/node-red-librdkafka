@@ -4,7 +4,7 @@
   "description": "A Node-RED node for consuming and producing kafka messages using the @confluentinc/kafka-javascript library.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Ficodes/node-red-librdkafka"
+    "url": "git+https://github.com/Ficodes/node-red-librdkafka.git"
   },
   "license": "Apache-2.0",
   "keywords": [
