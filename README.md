@@ -1,8 +1,8 @@
-# node-red-kafkajs
+# node-red-librdkafka
 
 A Node-RED node for parsing fixed width text files
 
-[![NPM](https://nodei.co/npm/node-red-kafkajs.png?downloads=true)](https://nodei.co/npm/node-red-kafkajs/)
+[![NPM](https://nodei.co/npm/node-red-librdkafka.png?downloads=true)](https://nodei.co/npm/node-red-librdkafka/)
 
 
 ## Install
@@ -10,7 +10,7 @@ A Node-RED node for parsing fixed width text files
 Run the following command in the root directory of your Node-RED installation:
 
 ```
-    npm install node-red-kafkajs
+    npm install node-red-librdkafka
 ```
 
 Restart your Node-RED instance, the kafka-client and kafka-consumer nodes appears in the palette and ready for use.
@@ -18,7 +18,7 @@ Restart your Node-RED instance, the kafka-client and kafka-consumer nodes appear
 
 ## Usage
 
-node-red-kafkajs contains the following nodes:
+node-red-librdkafka contains the following nodes:
 
 ### kafka-client
 

@@ -1,20 +1,24 @@
 {
-  "name": "node-red-kafkajs",
-  "version": "0.7.5",
-  "description": "A Node-RED node for consuming and producing kafka messages using the kafkajs library.",
+  "name": "node-red-librdkafka",
+  "version": "0.9.0",
+  "description": "A Node-RED node for consuming and producing kafka messages using the @confluentinc/kafka-javascript library.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Ficodes/node-red-kafkajs"
+    "url": "https://github.com/Ficodes/node-red-librdkafka"
   },
   "license": "Apache-2.0",
   "keywords": [
     "node-red",
-    "kafkajs"
+    "kafka",
+    "librdkafka",
+    "kafka-javascript"
   ],
   "node-red": {
-    "version": ">=2.0.0",
+    "version": ">=4.0.0",
     "nodes": {
-      "ftp": "kafkajs.js"
+      "librdkafka-config": "librdkafka.js",
+      "librdkafka-consumer": "librdkafka.js",
+      "librdkafka-producer": "librdkafka.js"
     }
   },
   "author": {
@@ -32,7 +36,10 @@
     "nyc": "^15.1.0"
   },
   "dependencies": {
-    "kafkajs": "^2.2.0",
-    "kafkajs-lz4": "^2.0.0-beta.0"
+    "@confluentinc/kafka-javascript": "^1.8.0"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": "2.0.3",
+    "tar": "7.5.7"
   }
 }

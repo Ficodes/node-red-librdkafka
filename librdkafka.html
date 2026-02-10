@@ -1,5 +1,5 @@
 <script type="text/javascript">
-    RED.nodes.registerType("kafka-client", {
+    RED.nodes.registerType("librdkafka-client", {
         category: "config",
         defaults: {
             name: {value: ""},
@@ -18,7 +18,7 @@
     });
 </script>
 
-<script type="text/html" data-template-name="kafka-client">
+<script type="text/html" data-template-name="librdkafka-client">
     <div class="form-row">
         <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
         <input type="text" id="node-config-input-name" placeholder="Name">
@@ -30,6 +30,10 @@
     <div class="form-row">
         <label for="node-config-input-servers"><i class="fa fa-server"></i> Servers</label>
         <input type="text" id="node-config-input-servers">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-servers"><i class="fa fa-id-card"></i> Client Id</label>
+        <input type="text" id="node-config-input-clientid">
     </div>
     <div class="form-row">
         <label for="node-config-input-authmechanism"><i class="fa fa-plug"></i> Auth Mechanism</label>
@@ -50,11 +54,11 @@
 </script>
 
 <script type="text/javascript">
-    RED.nodes.registerType("kafkajs-consumer", {
-        category: "parse",
+    RED.nodes.registerType("librdkafka-consumer", {
+        category: "network",
         color: '#debd5c',
         defaults: {
-            clientNode: {type: "kafka-client"},
+            clientNode: {type: "librdkafka-client"},
             name: {value: ""},
             groupid: {value: "", required: true},
             topic: {value: "", required: true},
@@ -62,14 +66,15 @@
         },
         inputs: 0,
         outputs: 1,
-        icon: "file.png",
+        icon: "kafka.svg",
+        paletteLabel: "kafka in",
         label: function() {
             return this.name || `kafka-consumer: ${this.topic}`;
         }
     });
 </script>
 
-<script type="text/html" data-template-name="kafkajs-consumer">
+<script type="text/html" data-template-name="librdkafka-consumer">
     <div class="form-row">
         <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
         <input type="text" id="node-input-name" placeholder="Name">
@@ -87,12 +92,12 @@
         <input type="text" id="node-input-topic">
     </div>
     <div class="form-row">
-        <label for="node-config-input-frombeginning"><i class="fa fa-key"></i> Verify Server Cert</label>
+        <label for="node-config-input-frombeginning"><i class="fa fa-key"></i> From Beginning</label>
         <input type="checkbox" id="node-config-input-frombeginning">
     </div>
 </script>
 
-<script type="text/html" data-help-name="kafkajs-consumer">
+<script type="text/html" data-help-name="librdkafka-consumer">
     <p>A node for consuming kafka messages.</p>
 
     <h3>Outputs</h3>
@@ -116,23 +121,25 @@
 
 
 <script type="text/javascript">
-    RED.nodes.registerType("kafkajs-producer", {
-        category: "parse",
+    RED.nodes.registerType("librdkafka-producer", {
+        category: "network",
         color: '#debd5c',
         defaults: {
-            clientNode: {type: "kafka-client"},
+            clientNode: {type: "librdkafka-client"},
             name: {value: ""},
         },
         inputs: 1,
         outputs: 1,
-        icon: "file.png",
+        icon: "kafka.svg",
+        align: "right",
+        paletteLabel: "kafka out",
         label: function() {
             return this.name || `kafka-producer`;
         }
     });
 </script>
 
-<script type="text/html" data-template-name="kafkajs-producer">
+<script type="text/html" data-template-name="librdkafka-producer">
     <div class="form-row">
         <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
         <input type="text" id="node-input-name" placeholder="Name">
@@ -143,8 +150,68 @@
     </div>
 </script>
 
-<script type="text/html" data-help-name="kafkajs-producer">
+<script type="text/html" data-help-name="librdkafka-producer">
     <p>A node for producing kafka messages.</p>
+
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload
+            <span class="property-type">object</span>
+        </dt>
+        <dd> A JavaScript object with the topic and the payload to send</dd>
+    </dl>
+
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload
+            <span class="property-type">object</span>
+        </dt>
+        <dd> A JavaScript object with the data  </dd>
+    </dl>
+
+    <h3>Details</h3>
+
+    <p><code>msg.payload</code> is used as the input data.</p>
+
+    <p>Input data is parsed using the configuration provided in the
+        <code>Description</code> setting. This configuration is an array of column
+        descriptions. Each column is described by a <code>width</code> and a
+        <code>name</code> properties</p>
+
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("librdkafka-admin", {
+        category: "network",
+        color: '#debd5c',
+        defaults: {
+            clientNode: {type: "librdkafka-client"},
+            name: {value: ""},
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "kafka.svg",
+        align: "right",
+        paletteLabel: "kafka admin",
+        label: function() {
+            return this.name || `kafka-admin`;
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="librdkafka-admin">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-clientNode"><i class="fa fa-server"></i>Connection</label>
+        <input type="text" id="node-input-clientNode">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="librdkafka-admin">
+    <p>A node for administrate a kafka server.</p>
 
     <h3>Inputs</h3>
     <dl class="message-properties">
