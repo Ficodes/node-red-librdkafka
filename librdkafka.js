@@ -127,7 +127,10 @@ module.exports = function(RED) {
         this.initialized = false;
         this.status({fill: "red", shape: "dot", text: "disconnected"});
 
-        this.producer = new Kafka().producer(this.clientNode.config);
+        this.producer = new Kafka().producer({
+            ...this.clientNode.config,
+            kafkaJS: {compression: CompressionTypes.LZ4}
+        });
 
         this.producer.connect().then(() => {
             this.initialized = true;
@@ -145,7 +148,6 @@ module.exports = function(RED) {
                 await this.producer.send({
                     topic: msg.topic,
                     messages,
-                    compression: CompressionTypes.LZ4
                 });
             } catch (e) {
                 return done(e);

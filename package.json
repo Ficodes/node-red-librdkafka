@@ -1,6 +1,6 @@
 {
   "name": "node-red-librdkafka",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "A Node-RED node for consuming and producing kafka messages using the @confluentinc/kafka-javascript library.",
   "repository": {
     "type": "git",
